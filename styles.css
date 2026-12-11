@@ -126,8 +126,50 @@ em { font-family: var(--serif); font-size: 1.06em; }
   background: #f3f1ea;
 }
 video.media { background: #000; aspect-ratio: 848 / 480; }
+video.media.media-169 { aspect-ratio: 16 / 9; }
 a.media img { width: 100%; transition: transform 0.3s; }
-a.media:hover img { transform: scale(1.015); }
+
+/* Two images side by side */
+.media-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+.media-pair .media { margin-top: 0; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* Coursework stack: open project on top, the rest as rows below */
+.folders { margin-top: 6px; }
+.folder {
+  background: #f5f2ea;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.folder + .folder { margin-top: 10px; }
+.folder-tab {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 20px;
+  background: none;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  color: #8a9097;
+  cursor: pointer;
+}
+.folder-name { font: 600 0.8rem/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; }
+.folder-course { font-size: 0.8rem; }
+.folder:not(.is-open):hover { background: #faf8f2; }
+.folder:not(.is-open):hover .folder-tab { color: var(--navy); }
+.folder-tab:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: -2px; }
+
+/* Open project */
+.folder.is-open { background: #fbfaf6; box-shadow: inset 3px 0 0 var(--gold); }
+.folder.is-open .folder-tab { color: var(--navy); cursor: default; border-bottom: 1px solid var(--line); }
+.folder-body { padding: 22px; }
+.folder-body .meta { margin-top: 0; }
+.folder-body .subtitle:first-of-type { margin-top: 0; }
+.folder-body .media-169 { margin: 4px 0 20px; }
+.folder-body > :last-child { margin-bottom: 0; }
 
 .footer { padding-top: 12px; font-size: 0.85rem; color: #8a9097; }
 .footer p { margin: 0; }
@@ -145,6 +187,9 @@ a.media:hover img { transform: scale(1.015); }
   .portrait { grid-row: auto; max-width: 260px; }
   .role { margin-top: 20px; }
   .card { padding: 20px; }
+  .media-pair { grid-template-columns: 1fr; }
+  .folder-tab { flex-direction: column; gap: 0; padding: 12px 16px; }
+  .folder-body { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   a.media img { transition: none; }
