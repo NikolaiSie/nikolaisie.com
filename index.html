@@ -48,7 +48,7 @@
       <section id="nimloth" class="entry card">
         <p class="card-label">Research</p>
         <h3 class="title"><a href="https://nimlothcapital.com" target="_blank" rel="noopener">Nimloth Capital: Quantitative Market Research</a></h3>
-        <p>An independent research program in market data, artificial intelligence, and quantitative trading, published as a public blog of projects and engineering notes. The featured post, <em>Momentum in global data</em>, is an interactive heat map of global stock momentum. It relates past momentum signals to forward returns, with filters for date, country, market-cap bucket, and aggregation method.</p>
+        <p>An independent research program in market data, artificial intelligence, and quantitative trading, published as a public blog of projects and engineering notes. Featured post, <em>Momentum in global data</em>, is an interactive heat map of global stock momentum. It relates past momentum signals to forward returns, with filters for date, country, market-cap bucket, and aggregation method.</p>
         <a class="media" href="https://nimlothcapital.com/research/momentum-in-global-data" target="_blank" rel="noopener" aria-label="Open the Nimloth Capital post Momentum in global data">
           <img src="assets/nimloth-momentum.jpg" alt="Momentum heat map from Nimloth Capital's post Momentum in global data, relating past momentum metrics to forward returns" width="1180" height="890" loading="lazy">
         </a>
@@ -66,14 +66,34 @@
       <section id="columbia" class="entry card">
         <p class="card-label">Coursework</p>
         <h3 class="title">Columbia Coursework</h3>
-        <p class="meta">Human Centered Design · Final project</p>
-        <p class="subtitle">Prompt: Solve a problem for an overcrowded New York city</p>
-        <p class="subtitle">Problem statement: People don't know where to go in the subway. Help international professionals moving here, who need to get around the city, to avoid unforced errors in the subway.</p>
-        <h4 class="subtitle">Line: Subway Navigation for International Professionals</h4>
-        <p>New York draws thousands of international professionals every year. They arrive feeling ready, but then they reach the subway. Finding the right exits and platforms is like navigating a jungle underneath the city.</p>
-        <p>What they need is Line. With each subway exit numbered, the Line app maps every detail of your fastest route and buzzes if you head the wrong way. Line can connect to any wearable device and project augmented reality arrows into your phone or smart glasses that ease your transition between the underground and the city.</p>
-        <p>Line is how the international professional navigates New York with confidence.</p>
-        <video class="media" controls preload="metadata" playsinline aria-label="Elevator pitch video for Line, a subway navigation app" src="assets/line-pitch.mp4#t=0.1"></video>
+
+        <div class="folders">
+          <div class="folder is-open" id="folder-line">
+            <button class="folder-tab" type="button" aria-expanded="true" aria-controls="body-line"><span class="folder-name">Human-Centered Design</span></button>
+            <div class="folder-body" id="body-line">
+              <p class="subtitle">Prompt: Solve a problem for an overcrowded New York city</p>
+              <p class="subtitle">Problem statement: People don't know where to go in the subway. Help international professionals moving here, who need to get around the city, to avoid unforced errors in the subway.</p>
+              <h4 class="subtitle">Line: Subway Navigation for International Professionals</h4>
+              <p>New York draws thousands of international professionals every year. They arrive feeling ready, but then they reach the subway. Finding the right exits and platforms is like navigating a jungle underneath the city.</p>
+              <p>What they need is Line. With each subway exit numbered, the Line app maps every detail of your fastest route and buzzes if you head the wrong way. Line can connect to any wearable device and project augmented reality arrows into your phone or smart glasses that ease your transition between the underground and the city.</p>
+              <p>Line is how the international professional navigates New York with confidence.</p>
+              <video class="media" controls preload="metadata" playsinline aria-label="Elevator pitch video for Line, a subway navigation app" src="assets/line-pitch.mp4#t=0.1"></video>
+            </div>
+          </div>
+
+          <div class="folder" id="folder-mank">
+            <button class="folder-tab" type="button" aria-expanded="false" aria-controls="body-mank"><span class="folder-name">Intro to Robotics</span></button>
+            <div class="folder-body" id="body-mank" hidden>
+              <h4 class="subtitle">Rover with embedded controls</h4>
+              <video class="media media-169" controls preload="metadata" playsinline aria-label="Video of the MANK rover" src="assets/mank-rover.mp4#t=0.1"></video>
+              <p>As an introduction to robotics, our team of four designed and built a rover for a race on uneven terrain. We modeled the bot in Solidworks, laser cut the chassis, 3D-printed the mounts for the motors and ultrasonic sensor, and programmed the remote-controlled steering via embedded Arduino. The rover finished third in the class race.</p>
+              <div class="media-pair">
+                <img class="media" src="assets/mank-cad.jpg" alt="SolidWorks CAD model of the four-wheel MANK rover" width="850" height="636" loading="lazy">
+                <img class="media" src="assets/mank-rover.jpg" alt="The finished MANK rover, its ultrasonic sensor drawn as a face" width="768" height="576" loading="lazy">
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <footer class="footer">
@@ -82,6 +102,33 @@
     </main>
   </div>
 
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Coursework folders: the open project sits on top, the rest stack below it.
+    // Clicking a folder below moves it to the top and opens it.
+    (function () {
+      const stack = document.querySelector('#columbia .folders');
+      const folders = [...stack.querySelectorAll('.folder')]; // original order
+
+      function open(folder) {
+        folders.forEach(f => {
+          const on = f === folder;
+          f.classList.toggle('is-open', on);
+          f.querySelector('.folder-tab').setAttribute('aria-expanded', on);
+          const body = f.querySelector('.folder-body');
+          body.hidden = !on;
+          if (!on) body.querySelectorAll('video').forEach(v => v.pause());
+        });
+        stack.prepend(folder);
+        folders.filter(f => f !== folder).forEach(f => stack.append(f));
+        if (stack.getBoundingClientRect().top < 0) stack.scrollIntoView({ block: 'start' });
+      }
+
+      folders.forEach(f => f.querySelector('.folder-tab').addEventListener('click', () => {
+        if (!f.classList.contains('is-open')) open(f);
+      }));
+    })();
+  </script>
 </body>
 </html>
